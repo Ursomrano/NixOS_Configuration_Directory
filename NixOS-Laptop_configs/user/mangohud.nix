@@ -62,9 +62,9 @@ ram_color=e9e600
 
 frametime=0
 fps
-fps_limit_method=late
+fps_limit_method=early
 toggle_fps_limit=Shift_L+F1
-fps_limit=144
+fps_limit=60
 fps_color_change
 fps_color=B22222,FDFD09,39F900
 fps_value=57,60

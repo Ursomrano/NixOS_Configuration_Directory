@@ -18,6 +18,19 @@ capturing = "timestamp=$(date +'%Y-%m-%d_%H-%M-%S') ; grim -g \"$(slurp)\" \"$HO
 -- --- Shared Config ---
 require("shared")
 
+-- --- Cheaper iGPU Render Path ---
+-- The compositor runs on the Iris Xe iGPU, so blur buffers come out of the
+-- same 16GB as everything else. Disable blur; leave color management/HDR alone.
+hl.config({
+    decoration = {
+        blur = {
+            size = 0,
+            passes = 1,
+            xray = false,
+        },
+    },
+})
+
 -- --- Hardware Specific Monitor ---
 hl.monitor({
     output = "eDP-1",

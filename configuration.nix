@@ -233,13 +233,12 @@ let
   services.ollama = {
   	enable = true;
   	package = pkgs.ollama-cuda;
-  	loadModels =
-    		if host == "NixOS-Laptop"
-    		then [ "qwen3:4b-instruct-2507-q4_K_M" ]
-    		else [ "qwen3-coder:30b" ];
+  	# No preload: opencode's first request loads the model on demand.
+  	loadModels = [ ];
   	environmentVariables = {
     		OLLAMA_CONTEXT_LENGTH =
-      			if host == "NixOS-Laptop" then "12288" else "32768";
+      			if host == "NixOS-Laptop" then "4096" else "32768";
+    		OLLAMA_KEEP_ALIVE = "1m";
   	} 
 	// pkgs.lib.optionalAttrs (host == "NixOS-Laptop") {
     		OLLAMA_FLASH_ATTENTION = "1";

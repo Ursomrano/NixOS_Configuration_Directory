@@ -51,9 +51,19 @@ with lib;
     	};
     };
 
-    # POWER BASELINE
+    # MEMORY / POWER BASELINE
+    # Compressed RAM swap for the 16GB laptop: no SSD wear, so it can be
+    # used eagerly instead of only as a last-ditch pressure valve.
+    zramSwap = {
+      enable = true;
+      # 25% of 16GB = 4GiB. memoryMax is in bytes, so use the percentage
+      # option instead to avoid a units bug.
+      memoryPercent = 25;
+      algorithm = "zstd";
+    };
     boot.kernel.sysctl = {
-      "dev.power.dpm" = "performance";
+      # Let the kernel page cold anonymous memory into zram readily.
+      "vm.swappiness" = 100;
     };
 
     services.hardware.bolt.enable = true;
