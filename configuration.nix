@@ -218,7 +218,10 @@ let
   # Services
   services.scx-loader = {
   	enable = true;
-  	config.scheduler = "scx_bpfland";
+  	# NB: the option is `default_sched`, not `scheduler`. The wrong key is
+  	# accepted (freeform TOML) but ignored, so scx_loader sat idle with
+  	# sched_ext disabled.
+  	config.default_sched = "scx_bpfland";
   };
   services.xserver.xkb = {
     layout = "us";
